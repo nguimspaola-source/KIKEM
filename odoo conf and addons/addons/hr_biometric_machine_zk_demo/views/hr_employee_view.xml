@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_employee_form_biometric_id" model="ir.ui.view">
+            <field name="name">hr.employee.form.biometric.id</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <!-- We add the 'biometric_id' field in the 'HR Settings' tab. -->
+                <xpath expr="//field[@name='pin']" position="after">
+                    <field name="biometric_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

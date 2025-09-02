@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Liste (Tree) pour les Pointeuses Biométriques -->
+        <record id="view_biometric_device_tree" model="ir.ui.view">
+            <field name="name">Biometric Device Tree</field>
+            <field name="model">biometric.device</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="ip_address"/>
+                    <field name="port"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Formulaire pour les Pointeuses Biométriques -->
+        <record id="view_biometric_device_form" model="ir.ui.view">
+            <field name="name">Biometric Device Form</field>
+            <field name="model">biometric.device</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="ip_address"/>
+                            <field name="port"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="sync_attendance" string="Sync Attendance" type="object" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action pour ouvrir les vues des Pointeuses Biométriques -->
+        <record id="action_biometric_device" model="ir.actions.act_window">
+            <field name="name">Biometric Devices</field>
+            <field name="res_model">biometric.device</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Élément de Menu pour les Pointeuses Biométriques -->
+        <menuitem id="menu_biometric_device"
+                  name="Biometric Devices"
+                  parent="hr.menu_hr_root"
+                  action="action_biometric_device"
+                  sequence="19"/>
+
+        <!-- Vues pour le modèle ZK Machine Demo -->
+        <record id="view_zk_machine_form" model="ir.ui.view">
+            <field name="name">ZK Machine Form</field>
+            <!-- CORRECTION ICI: On pointe vers le bon modèle -->
+            <field name="model">zk.machine.demo.udp</field>
+            <field name="arch" type="xml">
+                <form string="Zk Machine">
+                    <header>
+                        <button name="try_connection" type="object" string="Try connection"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <!-- Ces champs existent bien dans zk.machine.demo.udp -->
+                            <field name="name" placeholder="Machine IP"/>
+                            <field name="port"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_zk_machine_tree" model="ir.ui.view">
+            <field name="name">ZK Machine Tree</field>
+            <!-- CORRECTION ICI: On pointe vers le bon modèle -->
+            <field name="model">zk.machine.demo.udp</field>
+            <field name="arch" type="xml">
+                <tree string="Zk Machine">
+                    <field name="name"/>
+                    <field name="port"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action pour le modèle zk.machine.demo.udp -->
+        <record id="attendance_machine_demo_udp_action" model="ir.actions.act_window">
+            <field name="name">Attendances Demo</field>
+            <field name="res_model">zk.machine.demo.udp</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Élément de Menu pour la Démo -->
+        <menuitem id="attendance_machine_menu_demo_udp"
+                  name="Attendance Machine Demo"
+                  action="attendance_machine_demo_udp_action"
+                  parent="hr.menu_hr_root"
+                  sequence="20"/>
+
+    </data>
+</odoo>

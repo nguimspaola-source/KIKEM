@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_biometric_device_user,biometric.device user,model_biometric_device,base.group_user,1,1,1,1
+acces_zk_machine_demo_udp_user,zk.machine.demo.udp.user,model_zk_machine_demo_udp,base.group_user,1,1,1,1,,,,,,,
